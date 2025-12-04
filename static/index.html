@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURE GATEWAY v1.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .cyber-border {
+            border: 1px solid #333;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.1);
+        }
+        .cyber-input {
+            background-color: #111;
+            border: 1px solid #333;
+            color: #fff;
+        }
+        .cyber-input:focus {
+            border-color: #00ff00;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+        }
+        .cyber-btn {
+            background-color: #004400;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            transition: all 0.3s;
+        }
+        .cyber-btn:hover {
+            background-color: #00ff00;
+            color: #000;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        .glitch-text {
+            animation: glitch 1s linear infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-md p-6 bg-black cyber-border rounded-lg relative overflow-hidden">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold tracking-widest text-green-500 mb-2">
+                <i class="fas fa-shield-alt mr-2"></i>AUTO_VERIFIER
+            </h1>
+            <p class="text-xs text-gray-500 tracking-[0.2em]">SECURE GATEWAY v1.0</p>
+        </div>
+
+        <!-- Info / Copy Section -->
+        <div class="mb-6 bg-gray-900 p-4 rounded border border-gray-800 text-center">
+            <p class="text-gray-400 text-sm mb-2">
+                <i class="fas fa-shopping-cart mr-1"></i> 卡密购买 <strong class="text-white">发卡网网站</strong> 地址，请点击复制：
+            </p>
+            <div 
+                id="copyBox"
+                class="bg-black border border-green-900 py-2 px-4 rounded cursor-pointer hover:border-green-500 transition group relative"
+            >
+                <span class="text-green-400 font-bold tracking-wider">card.kxblog.top</span>
+                <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                    <i class="fas fa-copy text-gray-600 group-hover:text-green-500"></i>
+                </div>
+            </div>
+            <p id="copyMsg" class="text-xs text-green-500 mt-2 opacity-0 transition-opacity duration-300">
+                <i class="fas fa-check"></i> 已复制到剪贴板！
+            </p>
+        </div>
+
+        <!-- Inputs -->
+        <form id="verifyForm" class="space-y-4">
+            <div>
+                <label class="block text-xs text-gray-500 mb-1">SHEERID URL (验证链接)</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-600">
+                        <i class="fas fa-link"></i>
+                    </span>
+                    <input 
+                        type="url" 
+                        id="sheerIdUrl" 
+                        class="cyber-input w-full py-2 pl-10 pr-3 rounded text-sm"
+                        placeholder="https://..."
+                    >
+                </div>
+            </div>
+            <button 
+                type="submit" 
+                class="cyber-btn w-full py-3 rounded font-bold uppercase tracking-wider text-sm mt-6 flex justify-center items-center gap-2"
+            >
+                <span>立即验证 (VERIFY)</span>
+                <i class="fas fa-chevron-right text-xs"></i>
+            </button>
+        </form>
+
+        <!-- Status Log -->
+        <div class="mt-6 font-mono text-xs">
+            <div id="statusLog" class="h-20 overflow-y-auto text-gray-400 p-2 border-t border-gray-900">
+                <p>> System initialized...</p>
+                <p>> Waiting for input<span class="cursor-blink">_</span></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-6 pt-4 border-t border-gray-800 text-center">
+             <a href="https://t.me/kxchtbot" target="_blank" class="text-xs text-blue-400 hover:text-blue-300 transition">
+                <i class="fab fa-telegram-plane mr-1"></i> 验证失败 / 购买问题？联系 Telegram 客服 (@kxchtbot)
+            </a>
+            <p class="text-[10px] text-gray-700 mt-4 uppercase tracking-widest">
+                System Ready | Protected by Atomic Lock
+            </p>
+        </div>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
